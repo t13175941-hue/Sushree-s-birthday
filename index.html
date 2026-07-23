@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Story Written For You — Sushree</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <!-- External Libraries (GSAP, Confetti, Lenis) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Progress Bar & Floating Header -->
+  <div class="progress-bar" id="progressBar"></div>
+  
+  <header class="top-header">
+    <span class="brand-sub">A Story Written For You</span>
+    <span class="brand-name">for Sushree</span>
+  </header>
+
+  <!-- Ambient Golden Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="story-container">
+    
+    <!-- Chapter I: Darkness & Stars -->
+    <section class="scene" id="scene1">
+      <p class="s1-line serif gold-text">Among billions of people…</p>
+      <p class="s1-line serif">…there was someone who changed everything.</p>
+      <p class="scroll-hint">scroll to begin</p>
+    </section>
+
+    <!-- Chapter II: Realistic Moon & Shadow -->
+    <section class="scene" id="scene2">
+      <div class="moon-wrapper">
+        <div class="moon-aura"></div>
+        <div class="moon-container">
+          <img src="https://images.pexels.com/photos/10877209/pexels-photo-10877209.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Moon" class="moon-img" />
+          <div class="moon-shadow-overlay"></div>
+        </div>
+      </div>
+      <div class="glass-card mt-auto">
+        <h2 class="serif gold-text">Soft as Moonlight</h2>
+        <p class="card-sub">Quiet as breath — a night made only for you.</p>
+      </div>
+    </section>
+
+    <!-- Chapter III: Realistic Magic Envelope -->
+    <section class="scene" id="scene3">
+      <div class="glass-card">
+        <span class="chapter-tag">Chapter III</span>
+        <h2 class="serif gold-text">A Secret Letter</h2>
+        <p class="card-sub">Tap the wax seal to open</p>
+        
+        <div class="envelope-container" id="envelopeBtn">
+          <div class="envelope-flap" id="envelopeFlap"></div>
+          <div class="envelope-paper">
+            <p class="serif italic gold-text" style="font-size:1rem; text-align: center;">For Sushree...</p>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="wax-seal"><span>S</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Royal Photo Gallery -->
+    <section class="scene" id="scene4">
+      <span class="chapter-tag">Chapter IV</span>
+      <h2 class="serif gold-text">Memories, Suspended</h2>
+      <p class="card-sub mb-8">Tap any photo to expand</p>
+      
+      <div class="photo-grid" id="photoGrid">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Chapter V: Memory Timeline -->
+    <section class="scene" id="scene5">
+      <span class="chapter-tag">Chapter V</span>
+      <h2 class="serif gold-text mb-8">Walking Through Time</h2>
+      
+      <div class="timeline-container" id="timelineContainer">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Chapter VI: Music Room -->
+    <section class="scene" id="scene6">
+      <div class="glass-card">
+        <span class="chapter-tag">Chapter VI</span>
+        <h2 class="serif gold-text">The Soundtrack</h2>
+        <p class="card-sub mb-6">Written In The Stars</p>
+        
+        <div class="vinyl-player" id="vinyl">
+          <div class="vinyl-center"></div>
+        </div>
+        
+        <p id="musicStatus" class="gold-text status-text">[ Tap Vinyl to Play Melody ]</p>
+      </div>
+    </section>
+
+    <!-- Chapter VII: Rigorous Floating Rose Garden -->
+    <section class="scene" id="scene7">
+      <span class="chapter-tag">Chapter VII</span>
+      <h2 class="serif gold-text">A Garden Just For You</h2>
+      <p class="card-sub mb-8">Tap a floating rose to unlock a secret message</p>
+      
+      <div class="rose-grid" id="roseGrid">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Chapter VIII: Floating Wishes -->
+    <section class="scene" id="scene8">
+      <span class="chapter-tag">Chapter VIII</span>
+      <h2 class="serif gold-text">Wishes, Rising</h2>
+      <p class="card-sub mb-8">Tap a bubble to open a wish</p>
+
+      <div class="wish-container" id="wishContainer">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Chapter IX: Borderless Deep Space Constellation -->
+    <section class="scene" id="scene9">
+      <span class="chapter-tag">Chapter IX</span>
+      <h2 class="serif gold-text">A New Constellation</h2>
+      <p class="card-sub mb-6">Mapped in the deep celestial sky</p>
+      
+      <div class="constellation-wrapper">
+        <div class="nebula-glow"></div>
+        <svg viewBox="0 0 800 220" class="constellation-svg" id="constellationSvg">
+          <!-- Star Map & S-U-S-H-R-E-E Injected via JS -->
+        </svg>
+      </div>
+      
+      <h1 class="sushree-hero-name mt-6">Sushree</h1>
+    </section>
+
+    <!-- Chapter X: Birthday Countdown -->
+    <section class="scene" id="scene10">
+      <span class="chapter-tag">Chapter X</span>
+      <h2 class="serif gold-text" id="countdownHeading">The Day Is Almost Here</h2>
+      
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="time-box"><span id="c-days">00</span><p>Days</p></div>
+        <div class="time-box"><span id="c-hours">00</span><p>Hours</p></div>
+        <div class="time-box"><span id="c-mins">00</span><p>Mins</p></div>
+        <div class="time-box"><span id="c-secs">00</span><p>Secs</p></div>
+      </div>
+      <p class="card-sub mt-8">23 · 07 · 2026</p>
+    </section>
+
+    <!-- Chapter XI: Ultra Realistic Cake & Candles -->
+    <section class="scene" id="scene11">
+      <div class="glass-card">
+        <span class="chapter-tag">Chapter XI</span>
+        <h2 class="serif gold-text">Make A Wish</h2>
+        <p class="card-sub mb-6">Tap the glowing candles to extinguish them</p>
+
+        <div class="cake-display">
+          <div class="cake-shadow"></div>
+          <div class="real-cake">
+            <div class="cake-tier tier-top">
+              <div class="cream-drips"></div>
+              <div class="gold-pearls"></div>
+            </div>
+            <div class="cake-tier tier-bottom">
+              <div class="cream-drips"></div>
+              <div class="gold-pearls"></div>
+            </div>
+            <div class="cake-plate"></div>
+            <div class="candles-row" id="candlesRow">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <p id="cakeMsg" class="cursive gold-text mt-8" style="font-size: 2rem;"></p>
+      </div>
+    </section>
+
+    <!-- Chapter XII: Realistic Gift Room -->
+    <section class="scene" id="scene12">
+      <span class="chapter-tag">Chapter XII</span>
+      <h2 class="serif gold-text">The Gift Room</h2>
+      <p class="card-sub mb-10">Four luxury boxes. Tap to unwrap your message.</p>
+      
+      <div class="gifts-grid" id="giftsGrid">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Chapter XIII: Sky Lanterns Royal Finale -->
+    <section class="scene" id="scene13">
+      <div class="glass-card border-pink finale-card">
+        <div class="royal-crest">✦ ✧ ✦</div>
+        <p class="serif italic text-xl text-white/85 mt-2">Some moments end…</p>
+        <p class="serif italic text-xl text-white/85 mb-6">…but memories never do.</p>
+        
+        <div class="finale-greeting">Happy Birthday</div>
+        
+        <h1 class="sushree-hero-name finale-name">Sushree</h1>
+        
+        <div class="gold-divider"></div>
+        
+        <p class="card-sub author-credit">A Story Written For You · Abhisek</p>
+        <p class="engineer-line">Website Engineered with ❤️ by LALA</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Modal -->
+  <div class="modal" id="modal">
+    <div class="glass-card modal-card">
+      <div id="modalContent"></div>
+      <button class="btn-gold" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <!-- Background Audio (Stored inside images folder) -->
+  <audio id="bgAudio" loop src="images/song.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

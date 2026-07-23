@@ -1,0 +1,803 @@
+:root {
+  --bg: #050505;
+  --gold: #D4AF37;
+  --gold-light: #FFE5A3;
+  --gold-glow: rgba(212, 175, 55, 0.5);
+  --pink: #FF4D8D;
+  --pink-glow: rgba(255, 77, 141, 0.4);
+  --purple: #4B1E6D;
+  --text: #F8F8F8;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(212, 175, 55, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  width: 100vw;
+}
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+.cursive { font-family: 'Great Vibes', cursive; }
+
+/* Progress Bar & Top Header */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--pink));
+  width: 0%;
+  z-index: 100;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.top-header {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3.5px; color: rgba(255,255,255,0.6); }
+.brand-name { font-family: 'Great Vibes', cursive; font-size: 1.7rem; color: var(--gold); }
+
+/* Ambient Canvas */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Scenes Structure & Layout Spacing */
+.story-container { position: relative; z-index: 1; }
+
+.scene {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.chapter-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 4.5px;
+  color: rgba(212, 175, 55, 0.85);
+  margin-bottom: 1rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 3rem 2.2rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  max-width: 480px;
+  width: 100%;
+}
+
+.border-pink { border-color: rgba(255, 77, 141, 0.55); }
+
+.gold-text {
+  background: linear-gradient(135deg, #FFF 0%, var(--gold-light) 40%, var(--gold) 75%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-sub { color: #cccccc; font-size: 0.92rem; margin-top: 0.8rem; line-height: 1.6; }
+
+/* Scene 1 Intro */
+.s1-line { font-size: 2.1rem; margin: 1.4rem 0; opacity: 0; transform: translateY(20px); line-height: 1.4; }
+.scroll-hint { position: absolute; bottom: 35px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 5px; color: rgba(255,255,255,0.4); }
+
+/* CHAPTER II: REALISTIC MOON & SHADOW */
+.moon-wrapper {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.moon-aura {
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 229, 163, 0.35) 0%, rgba(212, 175, 55, 0.15) 45%, transparent 70%);
+  filter: blur(20px);
+  animation: auraPulse 4s ease-in-out infinite alternate;
+}
+
+.moon-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.45), 0 0 100px rgba(255, 77, 141, 0.25);
+  animation: moonFloat 6s ease-in-out infinite alternate;
+}
+
+.moon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) brightness(1.05);
+}
+
+.moon-shadow-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset -28px -28px 45px rgba(0, 0, 0, 0.85), inset 10px 10px 22px rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+@keyframes moonFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes auraPulse {
+  0% { opacity: 0.6; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* CHAPTER III: REALISTIC ENVELOPE */
+.envelope-container {
+  position: relative;
+  width: 260px;
+  height: 165px;
+  background: #d3c2a5;
+  border-radius: 8px;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.65);
+  margin: 2rem auto 0;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid #c4b192;
+  border-right: 130px solid #c4b192;
+  border-bottom: 92px solid #b3a081;
+  border-top: 73px solid transparent;
+  border-radius: 0 0 8px 8px;
+  z-index: 3;
+}
+
+.envelope-paper {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  height: 135px;
+  background: #fdfbf7;
+  border-radius: 4px;
+  padding: 1.2rem;
+  z-index: 2;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  transition: transform 0.5s ease;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 98px solid #bba88a;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  z-index: 4;
+}
+
+.envelope-container.open .envelope-flap { transform: rotateX(180deg); }
+.envelope-container.open .envelope-paper { transform: translateY(-45px); }
+
+.wax-seal {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(circle at 35% 35%, #a81c1c 0%, #5e0808 80%);
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  z-index: 5;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 -2px 6px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wax-seal span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+}
+
+/* CHAPTER IV: ULTRA-ROYAL MASONRY GALLERY */
+.photo-grid {
+  column-count: 2;
+  column-gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+}
+
+.photo-item-wrapper {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.photo-thumb {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 
+    0 0 0 1.5px var(--gold),
+    0 0 0 4.5px #0a0a0a,
+    0 0 0 6px rgba(212, 175, 55, 0.85),
+    0 12px 32px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photo-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 229, 163, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+  transition: border-color 0.4s ease;
+}
+
+.photo-thumb::after {
+  content: '✦';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 0.75rem;
+  color: var(--gold-light);
+  background: #050505;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px var(--gold-glow);
+  z-index: 5;
+  transition: transform 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+.photo-thumb:hover, .photo-thumb:active {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 
+    0 0 0 1.5px var(--pink),
+    0 0 0 4.5px #0a0a0a,
+    0 0 0 6.5px var(--pink),
+    0 18px 38px rgba(255, 77, 141, 0.45);
+}
+
+.photo-thumb:hover::before {
+  border-color: rgba(255, 77, 141, 0.65);
+}
+
+.photo-thumb:hover::after {
+  transform: rotate(45deg) scale(1.2);
+  color: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 12px var(--pink-glow);
+}
+
+/* Scene 5 Timeline */
+.timeline-container { display: flex; flex-direction: column; gap: 1.6rem; width: 100%; max-width: 460px; }
+.timeline-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.6rem 1.8rem;
+  text-align: left;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.timeline-year { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: var(--gold); }
+.timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; margin-top: 0.2rem; }
+.timeline-caption { font-size: 0.88rem; color: #ccc; margin-top: 0.5rem; line-height: 1.55; }
+
+/* Scene 6 Music */
+.vinyl-player {
+  width: 170px; height: 170px; border-radius: 50%; background: repeating-radial-gradient(#111, #111 5px, #222 6px, #111 7px);
+  border: 3px solid var(--gold); margin: 2rem auto 1.5rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.25); cursor: pointer; animation: spin 12s linear infinite paused;
+}
+.vinyl-player.playing { animation-play-state: running; }
+.vinyl-center { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); border: 2px solid #000; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* CHAPTER VII: RIGOROUS & RANDOM FLOATING ROSES */
+.rose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 450px;
+  width: 100%;
+}
+
+.rose-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 1.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+.rose-card:nth-child(1) { animation: roseFloat1 4.2s ease-in-out infinite alternate; }
+.rose-card:nth-child(2) { animation: roseFloat2 5.0s ease-in-out infinite alternate; animation-delay: -1.2s; }
+.rose-card:nth-child(3) { animation: roseFloat3 4.6s ease-in-out infinite alternate; animation-delay: -2.5s; }
+.rose-card:nth-child(4) { animation: roseFloat4 5.4s ease-in-out infinite alternate; animation-delay: -0.8s; }
+.rose-card:nth-child(5) { animation: roseFloat5 4.3s ease-in-out infinite alternate; animation-delay: -2.0s; }
+.rose-card:nth-child(6) { animation: roseFloat6 4.9s ease-in-out infinite alternate; animation-delay: -3.4s; }
+
+@keyframes roseFloat1 {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  100% { transform: translateY(-22px) translateX(6px) rotate(6deg); box-shadow: 0 22px 40px rgba(255,77,141,0.4); }
+}
+@keyframes roseFloat2 {
+  0% { transform: translateY(-4px) translateX(4px) rotate(-4deg); }
+  100% { transform: translateY(-26px) translateX(-8px) rotate(8deg); box-shadow: 0 24px 42px rgba(212,175,55,0.4); }
+}
+@keyframes roseFloat3 {
+  0% { transform: translateY(0px) translateX(-5px) rotate(3deg); }
+  100% { transform: translateY(-20px) translateX(7px) rotate(-6deg); box-shadow: 0 20px 38px rgba(255,77,141,0.35); }
+}
+@keyframes roseFloat4 {
+  0% { transform: translateY(-6px) translateX(-4px) rotate(2deg); }
+  100% { transform: translateY(-24px) translateX(5px) rotate(-8deg); box-shadow: 0 22px 40px rgba(212,175,55,0.35); }
+}
+@keyframes roseFloat5 {
+  0% { transform: translateY(0px) translateX(6px) rotate(-5deg); }
+  100% { transform: translateY(-22px) translateX(-6px) rotate(5deg); box-shadow: 0 22px 38px rgba(255,77,141,0.4); }
+}
+@keyframes roseFloat6 {
+  0% { transform: translateY(-5px) translateX(0px) rotate(4deg); }
+  100% { transform: translateY(-25px) translateX(-7px) rotate(-7deg); box-shadow: 0 24px 42px rgba(212,175,55,0.4); }
+}
+
+.rose-card:hover {
+  border-color: var(--pink);
+  box-shadow: 0 18px 45px rgba(255, 77, 141, 0.55);
+}
+
+.rose-svg {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 6px 14px rgba(255, 77, 141, 0.55));
+  transition: transform 0.4s ease;
+}
+
+.rose-card:hover .rose-svg {
+  transform: scale(1.18) rotate(12deg);
+}
+
+.rose-label {
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  margin-top: 0.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 1.5px;
+}
+
+/* CHAPTER VIII: WISHES SPACING */
+.wish-container { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; max-width: 480px; margin-top: 1rem; }
+.wish-bubble {
+  padding: 13px 24px;
+  border-radius: 30px;
+  background: rgba(255, 77, 141, 0.08);
+  border: 1px solid rgba(255, 77, 141, 0.45);
+  font-size: 0.92rem;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: all 0.35s ease;
+}
+.wish-bubble:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 12px 28px rgba(212, 175, 55, 0.4); }
+
+/* CHAPTER IX: BORDERLESS REALISTIC CONSTELLATION */
+.constellation-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 2rem 0 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nebula-glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(ellipse at center, rgba(75, 30, 109, 0.45) 0%, rgba(212, 175, 55, 0.2) 50%, transparent 75%);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.constellation-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.65));
+}
+
+.star-point {
+  animation: starPulse 2s infinite alternate ease-in-out;
+}
+
+.star-point:nth-child(2n) { animation-delay: -0.7s; }
+.star-point:nth-child(3n) { animation-delay: -1.3s; }
+
+@keyframes starPulse {
+  0% { opacity: 0.6; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 8px #fff); }
+}
+
+/* Scene 10 Countdown */
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; max-width: 400px; margin-top: 2.2rem; }
+.time-box {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 1.3rem 0.6rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+}
+.time-box span { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; display: block; font-weight: 600; }
+.time-box p { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: #bbb; margin-top: 6px; }
+
+/* CHAPTER XI: ULTRA REALISTIC CAKE & CANDLES */
+.cake-display {
+  position: relative;
+  width: 230px;
+  margin: 3rem auto 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-shadow {
+  position: absolute;
+  bottom: -12px;
+  width: 210px;
+  height: 22px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 70%);
+}
+
+.real-cake {
+  position: relative;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-plate {
+  width: 220px;
+  height: 14px;
+  background: linear-gradient(180deg, #f0f0f0 0%, #888 100%);
+  border-radius: 50% / 100%;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.cake-tier {
+  position: relative;
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,0.5), inset 0 4px 10px rgba(255,255,255,0.25);
+}
+
+.tier-bottom {
+  width: 180px;
+  height: 60px;
+  background: linear-gradient(180deg, #3a1c09 0%, #1a0a03 100%);
+  border-top: 3px solid #f3e5ab;
+}
+
+.tier-top {
+  width: 135px;
+  height: 50px;
+  background: linear-gradient(180deg, #4a240c 0%, #220f04 100%);
+  border-top: 3px solid #f3e5ab;
+  margin-bottom: -2px;
+}
+
+.cream-drips {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 16px;
+  background: radial-gradient(circle at 10px 0, #fff 10px, transparent 11%) repeat-x;
+  background-size: 20px 20px;
+  opacity: 0.9;
+}
+
+.candles-row {
+  position: absolute;
+  top: -36px;
+  width: 120px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.real-candle {
+  position: relative;
+  width: 9px;
+  height: 36px;
+  background: repeating-linear-gradient(45deg, #FF4D8D, #FF4D8D 5px, #FFF 5px, #FFF 10px);
+  border-radius: 3px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+  cursor: pointer;
+}
+
+.wick { position: absolute; top: -5px; left: 3.5px; width: 2px; height: 5px; background: #222; }
+
+.real-flame {
+  position: absolute;
+  top: -22px; left: -5px;
+  width: 19px; height: 24px;
+  background: radial-gradient(ellipse at 50% 80%, #ffffff 0%, #ffdf6d 35%, #ff5e00 70%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  filter: drop-shadow(0 0 12px #ff9d00) drop-shadow(0 0 24px #ff5e00);
+  animation: candleFlicker 0.15s infinite alternate ease-in-out;
+  transform-origin: center bottom;
+}
+
+.real-flame.extinguished { display: none; }
+
+.smoke {
+  position: absolute; top: -15px; left: 1px;
+  width: 7px; height: 7px;
+  background: rgba(220,220,220,0.7);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: smokeRise 1.2s forwards ease-out;
+}
+
+@keyframes candleFlicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.12) rotate(2deg); }
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.8; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-35px) scale(3.5); }
+}
+
+/* CHAPTER XII: REALISTIC GIFT BOXES */
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.real-gift-box {
+  position: relative;
+  height: 145px;
+  background: linear-gradient(145deg, #3a0a20 0%, #15020a 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 38px 10px 16px 10px;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box-lid {
+  position: absolute;
+  top: -8px;
+  left: -5px;
+  right: -5px;
+  height: 30px;
+  background: linear-gradient(145deg, #4c0e2b 0%, #200410 100%);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  z-index: 3;
+}
+
+.real-gift-box:hover, .real-gift-box:active {
+  transform: translateY(-8px) scale(1.04);
+  border-color: var(--pink);
+  box-shadow: 0 20px 40px rgba(255, 77, 141, 0.45);
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: -8px; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  background: linear-gradient(90deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+  box-shadow: 0 0 10px rgba(212,175,55,0.5);
+  z-index: 4;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  left: 0; right: 0; top: 38%;
+  height: 24px;
+  background: linear-gradient(180deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+  box-shadow: 0 0 10px rgba(212,175,55,0.5);
+  z-index: 2;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 32px;
+  z-index: 6;
+}
+
+.gift-bow::before, .gift-bow::after {
+  content: '';
+  position: absolute;
+  top: 0; width: 23px; height: 23px;
+  border-radius: 50% 50% 0 50%;
+  background: linear-gradient(135deg, #ffe5a3, #d4af37);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+}
+
+.gift-bow::before { left: 0; transform: rotate(-22deg); }
+.gift-bow::after { right: 0; transform: rotate(112deg); }
+
+.gift-tag {
+  position: relative;
+  z-index: 10;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  background: rgba(5, 5, 5, 0.92);
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+  margin-top: auto;
+  white-space: nowrap;
+}
+
+/* EXQUISITE SUSHREE GRAND FINALE TYPOGRAPHY */
+.sushree-hero-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.8rem;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE5A3 25%, #D4AF37 50%, #FF85B3 75%, #FF4D8D 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineGlow 5s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.7)) drop-shadow(0 0 45px rgba(255, 77, 141, 0.5));
+}
+
+@keyframes shineGlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.finale-card {
+  padding: 3.5rem 2.4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.royal-crest {
+  font-size: 1.2rem;
+  color: var(--gold);
+  letter-spacing: 6px;
+  margin-bottom: 0.8rem;
+}
+
+.finale-greeting {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-top: 1.2rem;
+}
+
+.gold-divider {
+  height: 1px;
+  width: 140px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.8rem auto;
+}
+
+.author-credit {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: #eeeeee;
+  letter-spacing: 2.5px;
+}
+
+.engineer-line {
+  font-size: 0.85rem;
+  color: var(--pink);
+  letter-spacing: 1.8px;
+  margin-top: 1.2rem;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+/* Fullscreen Modal */
+.modal {
+  position: fixed; inset: 0; background: rgba(5,5,5,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  z-index: 200; display: none; justify-content: center; align-items: center; padding: 2rem;
+}
+.modal-card { text-align: left; position: relative; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--pink)); color: #000; font-weight: 600;
+  padding: 14px 28px; border-radius: 28px; border: none; margin-top: 1.8rem; cursor: pointer; width: 100%;
+}
